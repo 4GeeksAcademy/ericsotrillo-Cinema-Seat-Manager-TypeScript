@@ -1,26 +1,80 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hello World with Typescript</title>
+    <title>Reserva de asientos</title>
   </head>
-  <body class="min-h-screen bg-slate-100 text-slate-900">
-    <main class="mx-auto flex min-h-screen max-w-2xl flex-col items-center justify-center gap-6 p-6">
-      <h1 class="text-4xl font-bold tracking-tight">Hello World with Typescript</h1>
+  <body class="min-h-screen bg-slate-50 text-slate-800">
+    <main class="mx-auto flex max-w-3xl flex-col items-center gap-6 p-6">
+      <h1 class="text-3xl font-bold tracking-tight">Reserva de asientos</h1>
 
-      <section class="w-full max-w-md overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <img
-          src="/rigo-baby.jpg"
-          alt="Hello Rigo"
-          class="h-64 w-full bg-slate-50 object-contain p-2"
-        />
-        <div class="p-5">
-          <h2 class="text-xl font-semibold text-slate-900">Hello Rigo</h2>
-          <p id="app" class="mt-2 text-sm text-slate-600"></p>
-        </div>
-      </section>
+      <div
+        class="w-4/5 bg-stone-300 py-1.5 text-center text-sm tracking-[0.3em] text-stone-700 [clip-path:polygon(0_0,100%_0,94%_100%,6%_100%)]"
+      >
+        SCREEN
+      </div>
+
+      <div id="seat-map" class="grid items-center gap-2"></div>
+
+      <p id="stats" class="text-sm text-slate-600"></p>
+
+      <div class="flex flex-wrap justify-center gap-3">
+        <button
+          id="find-pair"
+          class="rounded-lg border-2 border-amber-500 bg-white px-4 py-2 font-semibold text-amber-700 hover:bg-amber-50"
+        >
+          Encontrar 2 asientos consecutivos
+        </button>
+        <button
+          id="reserve"
+          class="rounded-lg bg-emerald-600 px-4 py-2 font-semibold text-white hover:bg-emerald-700"
+        >
+          Reservar
+        </button>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-8 text-sm text-slate-600">
+        <span class="flex items-center gap-2">
+          <span class="grid size-7 place-items-center rounded-md border-2 border-emerald-400 bg-emerald-50 text-xs font-bold text-emerald-800">L</span>
+          Disponible (0)
+        </span>
+        <span class="flex items-center gap-2">
+          <span class="grid size-7 place-items-center rounded-md border-2 border-red-300 bg-red-50 text-xs font-bold text-red-700">X</span>
+          Ocupado (1)
+        </span>
+        <span class="flex items-center gap-2">
+          <span class="grid size-7 place-items-center rounded-md border-2 border-amber-500 bg-amber-300 text-xs font-bold text-amber-900">L</span>
+          Seleccionado
+        </span>
+      </div>
     </main>
-    <script type="module" src="/src/main.ts"></script>
+
+    <div
+      id="toast"
+      role="status"
+      aria-live="polite"
+      class="fixed bottom-6 right-6 hidden w-[28rem] max-w-[calc(100vw-3rem)] overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl"
+    >
+      <div class="flex items-start gap-3 p-4">
+        <span id="toast-icon" class="grid size-9 shrink-0 place-items-center rounded-full"></span>
+        <div class="min-w-0 flex-1 pt-0.5">
+          <p id="toast-title" class="font-semibold text-slate-900"></p>
+          <ul id="toast-messages" class="mt-1 space-y-0.5 text-sm text-slate-600"></ul>
+        </div>
+        <button
+          id="toast-close"
+          aria-label="Cerrar"
+          class="cursor-pointer rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+        >
+          <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+      <div id="toast-bar" class="h-1"></div>
+    </div>
+
+    <script type="module" src="/src/ui.ts"></script>
   </body>
 </html>
